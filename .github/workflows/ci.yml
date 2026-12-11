@@ -32,7 +32,7 @@ jobs:
 
       - name: Verificar arquivos obrigatórios do site
         run: |
-          for f in index.html logo-mark.svg favicon.svg; do
+          for f in index.html logo-mark.svg favicon.svg fonts/plus-jakarta-sans-latin-wght-normal.woff2; do
             if [ ! -f "$f" ]; then
               echo "::error::Arquivo obrigatório não encontrado: $f"
               exit 1
@@ -96,6 +96,7 @@ jobs:
         run: |
           mkdir dist
           cp index.html logo-mark.svg favicon.svg dist/
+          cp -r fonts dist/
 
       - name: Verificar dist
         run: ls -la dist
