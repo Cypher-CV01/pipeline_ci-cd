@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitetura de referência — PampaNode</title>
+<meta name="description" content="Como Samba AD, WireGuard, Docker, Nginx, backup e AWS se encaixam em um ambiente corporativo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7faf8" id="metaTheme">
+<meta property="og:title" content="Arquitetura de referência — PampaNode">
+<meta property="og:description" content="Como Samba AD, WireGuard, Docker, Nginx, backup e AWS se encaixam em um ambiente corporativo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PampaNode, página inicial">
+      <span class="brand-word">Pampa<b>Node</b></span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks" aria-label="Principal">
+        <a href="servicos.html">Serviços</a>
+        <a href="arquitetura.html" aria-current="page">Arquitetura</a>
+        <a href="processo.html">Processo</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="btn btn-primary btn-mobile" href="contato.html">Falar comigo</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Mudar para o tema escuro">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="contato.html">Falar comigo</a>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="section" id="arquitetura">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Arquitetura de referência</span>
+      <h2>Como as peças se encaixam</h2>
+      <p>Um desenho típico dos ambientes que implantei e mantenho: Linux como base, serviços em containers e a nuvem quando ela faz sentido.</p>
+    </div>
+
+    <div class="card diagram-card reveal">
+      <div class="diagram-scroll">
+        <svg class="diagram" viewBox="0 12 960 384" role="img" aria-labelledby="dgTitle dgDesc">
+          <title id="dgTitle">Arquitetura de referência</title>
+          <desc id="dgDesc">Estações Windows autenticam no Samba AD, a equipe remota acessa por VPN WireGuard e o navegador acessa a intranet em Docker com Nginx. Os serviços ficam em um servidor Linux, que se conecta à AWS (EC2 e Lightsail) para deploy e monitoramento.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M1 1.5 L8.5 5 L1 8.5z"/></marker>
+          </defs>
+
+          <!-- Usuários -->
+          <text class="d-group" x="24" y="62">Usuários</text>
+          <rect class="d-tile" x="24" y="88" width="200" height="58" rx="10"/>
+          <text class="d-name" x="42" y="113">Estações Windows</text><text class="d-sub" x="42" y="131">domínio corporativo</text>
+          <rect class="d-tile" x="24" y="156" width="200" height="58" rx="10"/>
+          <text class="d-name" x="42" y="181">Equipe remota</text><text class="d-sub" x="42" y="199">fora do escritório</text>
+          <rect class="d-tile" x="24" y="224" width="200" height="58" rx="10"/>
+          <text class="d-name" x="42" y="249">Navegador</text><text class="d-sub" x="42" y="267">intranet interna</text>
+
+          <!-- Servidor Linux -->
+          <rect class="d-box" x="312" y="30" width="320" height="350" rx="16"/>
+          <text class="d-group" x="336" y="62">Linux Server</text>
+          <rect class="d-tile hot" x="336" y="88" width="272" height="58" rx="10"/>
+          <text class="d-name" x="354" y="113">Samba AD</text><text class="d-sub" x="354" y="131">Active Directory em Linux</text>
+          <rect class="d-tile hot" x="336" y="156" width="272" height="58" rx="10"/>
+          <text class="d-name" x="354" y="181">WireGuard</text><text class="d-sub" x="354" y="199">VPN para acesso remoto</text>
+          <rect class="d-tile hot" x="336" y="224" width="272" height="58" rx="10"/>
+          <text class="d-name" x="354" y="249">Docker + Nginx</text><text class="d-sub" x="354" y="267">intranet e serviços em containers</text>
+          <rect class="d-tile" x="336" y="292" width="272" height="58" rx="10"/>
+          <text class="d-name" x="354" y="317">Borg Backup + Bash</text><text class="d-sub" x="354" y="335">rotinas automatizadas</text>
+
+          <!-- AWS -->
+          <rect class="d-box" x="722" y="30" width="214" height="350" rx="16"/>
+          <text class="d-group" x="742" y="62">AWS</text>
+          <rect class="d-tile" x="742" y="130" width="174" height="58" rx="10"/>
+          <text class="d-name" x="760" y="155">EC2</text><text class="d-sub" x="760" y="173">aplicações e serviços</text>
+          <rect class="d-tile" x="742" y="222" width="174" height="58" rx="10"/>
+          <text class="d-name" x="760" y="247">Lightsail</text><text class="d-sub" x="760" y="265">instâncias simples</text>
+
+          <!-- Conexões -->
+          <path class="d-line" d="M224 117 H334" marker-end="url(#arr)"/>
+          <text class="d-label" x="279" y="108">login</text>
+          <path class="d-line" d="M224 185 H334" marker-end="url(#arr)"/>
+          <text class="d-label" x="279" y="176">túnel VPN</text>
+          <path class="d-line" d="M224 253 H334" marker-end="url(#arr)"/>
+          <text class="d-label" x="279" y="244">acesso</text>
+          <path class="d-line" d="M634 205 H720" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <text class="d-label" x="677" y="194">deploy</text>
+          <text class="d-label" x="677" y="226">monitoramento</text>
+        </svg>
+      </div>
+      <p class="diagram-note">Exemplo ilustrativo. Cada projeto é dimensionado conforme o tamanho e a necessidade da empresa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="pagecta reveal">
+      <div>
+        <h2>Quer conversar sobre o seu ambiente?</h2>
+        <p>Conte o que sua empresa usa hoje. Eu respondo com um diagnóstico inicial.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contato.html">Falar comigo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="PampaNode, página inicial">
+          <span class="brand-word">Pampa<b>Node</b></span>
+        </a>
+        <p>Infraestrutura, cloud e segurança para empresas que precisam de TI estável. Porto Alegre, RS.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="servicos.html">Servidores Linux</a></li>
+          <li><a href="servicos.html">Cloud na AWS</a></li>
+          <li><a href="servicos.html">Active Directory</a></li>
+          <li><a href="servicos.html">Redes e VPN</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="arquitetura.html">Arquitetura</a></li>
+          <li><a href="processo.html">Processo</a></li>
+          <li><a href="sobre.html">Sobre mim</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@pampanode.com">E-mail</a></li>
+          <li><a href="contato.html">Solicitar orçamento</a></li>
+          <li><a href="downloads/pampanode-tabela-de-servicos.pdf" download>Tabela de serviços (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PampaNode · Porto Alegre, RS</span>
+      <span class="ok">Disponível para novos projetos</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
