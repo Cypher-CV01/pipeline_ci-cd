@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Listar arquivos
-        run: ls -la
+        run: ls -laR css js fonts downloads && ls -la
 
   validation:
     name: ✅ Validação
@@ -32,7 +32,11 @@ jobs:
 
       - name: Verificar arquivos obrigatórios do site
         run: |
-          for f in index.html logo-mark.svg favicon.svg fonts/plus-jakarta-sans-latin-wght-normal.woff2; do
+          required="index.html servicos.html arquitetura.html processo.html sobre.html contato.html 404.html
+          css/style.css js/theme.js js/main.js js/waves.js
+          favicon.svg fonts/plus-jakarta-sans-latin-wght-normal.woff2
+          downloads/pampanode-tabela-de-servicos.pdf"
+          for f in $required; do
             if [ ! -f "$f" ]; then
               echo "::error::Arquivo obrigatório não encontrado: $f"
               exit 1
@@ -40,11 +44,13 @@ jobs:
             echo "OK: $f"
           done
 
-      - name: Verificar referências locais do index.html
+      - name: Verificar referências locais (HTML e CSS)
         run: |
           python3 - <<'PY'
-          import sys, os
+          import glob, os, re, sys
           from html.parser import HTMLParser
+
+          SKIP = ("http://", "https://", "//", "#", "mailto:", "tel:", "data:")
 
           class Refs(HTMLParser):
               def __init__(self):
@@ -53,31 +59,46 @@ jobs:
               def handle_starttag(self, tag, attrs):
                   for k, v in attrs:
                       if k in ("src", "href") and v:
-                          self.refs.append((tag, v))
+                          self.refs.append(v)
 
-          p = Refs()
-          p.feed(open("index.html", encoding="utf-8").read())
+          def clean(ref):
+              return ref.split("#")[0].split("?")[0]
 
-          missing = []
-          for tag, ref in p.refs:
-              if ref.startswith(("http://", "https://", "//", "#", "mailto:", "tel:", "data:")):
-                  continue
-              path = ref.split("#")[0].split("?")[0]
-              if path and not os.path.exists(path):
-                  missing.append(ref)
+          missing, total = [], 0
+
+          for page in sorted(glob.glob("*.html")):
+              p = Refs()
+              p.feed(open(page, encoding="utf-8").read())
+              for ref in p.refs:
+                  if ref.startswith(SKIP):
+                      continue
+                  total += 1
+                  path = clean(ref)
+                  if path and not os.path.exists(path):
+                      missing.append(f"{page} -> {ref}")
+
+          # arquivos referenciados pelo CSS (ex.: fontes) são relativos ao próprio CSS
+          for css in sorted(glob.glob("css/*.css")):
+              base = os.path.dirname(css)
+              for ref in re.findall(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)", open(css, encoding="utf-8").read()):
+                  if ref.startswith(SKIP):
+                      continue
+                  total += 1
+                  if not os.path.exists(os.path.join(base, clean(ref))):
+                      missing.append(f"{css} -> {ref}")
 
           if missing:
               for m in missing:
-                  print(f"::error::index.html referencia um arquivo que não existe: {m}")
+                  print(f"::error::Referência quebrada: {m}")
               sys.exit(1)
-          print(f"{len(p.refs)} referências verificadas, nenhuma quebrada")
+          print(f"{total} referências verificadas em {len(glob.glob('*.html'))} páginas, nenhuma quebrada")
           PY
 
       - name: Avisar sobre links ainda vazios (não bloqueia)
         run: |
-          n=$(grep -c 'href="#"' index.html || true)
+          n=$(cat *.html | grep -c 'href="#"' || true)
           if [ "$n" -gt 0 ]; then
-            echo "::warning::index.html ainda tem $n link(s) com href=\"#\" (ex.: currículo)"
+            echo "::warning::O site ainda tem $n link(s) com href=\"#\" (ex.: o link do currículo na página Sobre)"
           fi
 
       - name: Validação concluída
@@ -95,11 +116,11 @@ jobs:
       - name: Criar artefato
         run: |
           mkdir dist
-          cp index.html logo-mark.svg favicon.svg dist/
-          cp -r fonts dist/
+          cp ./*.html ./*.svg dist/
+          cp -r css js fonts downloads dist/
 
       - name: Verificar dist
-        run: ls -la dist
+        run: ls -laR dist
 
       - name: Guardar artefato do build
         uses: actions/upload-artifact@v4
