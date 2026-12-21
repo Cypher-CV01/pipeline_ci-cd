@@ -528,3 +528,68 @@
     .download{ padding:24px 22px; }
     .download-info{ flex-direction:column; align-items:flex-start; gap:16px; }
   }
+
+  /* =====================================================
+     PÁGINA: tabela de serviços
+     ===================================================== */
+  :root{ --warn:#b4442f; }
+  :root[data-theme="dark"]{ --warn:#f0917c; }
+
+  .table-notes{ padding:22px 28px; border-left:3px solid var(--accent); margin-top:34px; }
+  .table-notes ul{ margin:0; padding-left:18px; color:var(--muted); font-size:.95rem; }
+  .table-notes li{ margin:7px 0; }
+  .table-notes strong{ color:var(--text); font-weight:700; }
+
+  .cat-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .cat-chips a{
+    font-size:.84rem; font-weight:600; text-decoration:none; color:var(--muted);
+    background:var(--surface); border:1px solid var(--line); padding:7px 14px; border-radius:999px;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .cat-chips a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  .group-title{
+    font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+    margin:72px 0 0; padding-bottom:12px; border-bottom:1px solid var(--line);
+  }
+  .group-title:first-child{ margin-top:0; }
+  .svc-cat{ margin-top:40px; scroll-margin-top:8px; }
+  .svc-cat-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .svc-cat-head h3{ font-weight:800; font-size:1.3rem; letter-spacing:-.028em; }
+  .svc-count{ font-size:.78rem; font-weight:600; color:var(--dim); }
+  .svc-sub{ margin:4px 0 14px; color:var(--muted); font-size:.95rem; }
+
+  .svc-table{
+    width:100%; border-collapse:separate; border-spacing:0; background:var(--surface);
+    border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow);
+  }
+  .svc-table th{
+    text-align:left; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--dim); background:var(--surface-2); padding:12px 20px; border-bottom:1px solid var(--line);
+  }
+  .svc-table td{ padding:15px 20px; border-bottom:1px solid var(--line); vertical-align:top; font-size:.94rem; }
+  .svc-table tbody tr:last-child td{ border-bottom:0; }
+  .svc-table tbody tr{ transition:background .15s ease; }
+  .svc-table tbody tr:hover{ background:var(--surface-2); }
+  .svc-table td.svc-name{ font-weight:700; width:27%; letter-spacing:-.01em; }
+  .svc-table td.svc-desc{ color:var(--muted); }
+  .svc-table td.svc-bill, .svc-table th:last-child{ text-align:right; }
+  .svc-table td.svc-bill{ width:17%; white-space:nowrap; }
+  .bill-pill{
+    display:inline-block; font-size:.76rem; font-weight:600; color:var(--accent);
+    background:color-mix(in srgb, var(--accent) 12%, transparent); padding:4px 12px; border-radius:999px;
+  }
+  .svc-auth{ display:block; margin-top:7px; font-size:.82rem; font-weight:600; color:var(--warn); }
+  .svc-auth::before{ content:"⚠ "; }
+
+  .download-actions{ display:flex; flex-wrap:wrap; gap:12px; }
+
+  @media (max-width:720px){
+    .svc-table thead{ display:none; }
+    .svc-table, .svc-table tbody, .svc-table tr, .svc-table td{ display:block; width:100% !important; }
+    .svc-table tr{ padding:15px 18px; border-bottom:1px solid var(--line); }
+    .svc-table tbody tr:last-child{ border-bottom:0; }
+    .svc-table td{ padding:2px 0; border:0; text-align:left !important; }
+    .svc-table td.svc-bill{ margin-top:9px; }
+    .group-title{ margin-top:56px; }
+  }
